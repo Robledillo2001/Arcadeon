@@ -1,0 +1,103 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+  background-color: #0b0c12;
+  color: #ffffff;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navItem {
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+.searchForm {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  max-width: 420px;
+  background-color: #13151e;
+  border-radius: 10px;
+  padding: 6px 12px;
+  gap: 8px;
+}
+
+.searchBtn {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.searchInput {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: inherit;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.adminBtn,
+.iconBtn {
+  position: relative;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  font-size: 11px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background-color: #7c3aed;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.username {
+  margin: 0;
+  font-size: 0.9rem;
+}
