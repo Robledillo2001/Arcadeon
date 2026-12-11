@@ -7,3 +7,37 @@
     --colorText: #F8FAFC;
 }
 
+.inter_title {
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: bold;
+    font-size: 20px;
+    font-style: normal;
+}
+
+
+.inter_subtitle {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing:auto;
+  font-weight: bold;
+  font-size: 11px;
+  font-style: normal;
+  text-transform: uppercase;
+}
+
+
+.inter_body {
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-weight:normal;
+    font-size: 13px;
+    font-style: normal;
+}
+
+.inter_price {
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: bold;
+    font-size: 18px;
+    font-style: normal;
+}
