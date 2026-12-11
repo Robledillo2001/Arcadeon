@@ -1,0 +1,65 @@
+.card {
+    width: 100%;
+    padding: 0.8rem;
+    box-sizing: border-box;
+    color: #F8FaFC;
+    background-color: #131624 ;
+    border: 1.2px solid #1E2235;
+    border-radius: 16px;
+}
+
+img {
+    width: 100%;
+    border-radius: 16px;
+}
+
+.info_con {
+    margin-top: 0.5rem;
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+}
+
+.genre {
+    color: #7C3AED;
+}
+
+.accentText {
+  color: #a78bfa; /* Morado suave / lavanda brillante */
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.titleText {
+  color: #f9fafb; /* Blanco cálido / casi puro */
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+
+.mutedText {
+  color: #9ca3af; /* Gris medio con buen contraste sobre fondo oscuro */
+  font-size: 0.6rem;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.price_box {
+  align-content: end;
+}

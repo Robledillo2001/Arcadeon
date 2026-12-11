@@ -1,0 +1,12 @@
+ [
+    {
+    "id": 1,
+    "image": "https://files.gamesfull.app/uploads/gallery/2026/12/1-1796328134738-2-gta6.webp",
+    "title": "GTA VI",
+    "genre": "Acción",
+    "edition": "Edición Estándar",
+    "platform": [{"icon": "fa-brands fa-windows","platform":"Xbox"}, {"icon":"fa-brands fa-xbox","platform":"PS5"}],
+    "price": 100
+}
+]
+
