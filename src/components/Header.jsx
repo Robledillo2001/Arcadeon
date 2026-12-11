@@ -24,7 +24,7 @@ function Header() {
           <div className={styles.logoWrapper}>
             <i className="fa-solid fa-gamepad"></i>
           </div>
-          <h3 className={styles.title}>Arcadia</h3>
+          <h3 className={styles.title}>Arcadeon</h3>
         </div>
       </div>
 

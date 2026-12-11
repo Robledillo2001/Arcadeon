@@ -5,9 +5,9 @@
   justify-content: space-between;
   gap: 20px;
   padding: 12px 24px;
-  background-color: #090b10;
-  border-bottom: 1px solid #151822;
-  color: #f4f6fb;
+  background-color:var(--colorFondo);
+  border-bottom: 1px solid var(--colorTarjeta);
+  color: var(--colorText);
   font-family: system-ui, -apple-system, sans-serif;
 }
 
@@ -21,9 +21,9 @@
 
 .menuBtn {
   display: none;
-  background-color: #161820;
-  border: 1px solid #242734;
-  color: #e6e9f2;
+  background-color: var(--colorInputs);
+  border: 1px solid var(--colorTarjeta);
+  color: var(--colorText);
   width: 34px;
   height: 34px;
   border-radius: 9px;
@@ -35,8 +35,8 @@
 }
 
 .menuBtn:hover {
-  background-color: #1f222d;
-  border-color: #363b4e;
+  background-color: var(--colorTarjeta);
+  border-color: var(--colorPrimario);
 }
 
 .brand {
@@ -51,13 +51,13 @@
   width: 38px;
   height: 38px;
   border-radius: 11px;
-  background: linear-gradient(135deg, #b56bff 0%, #8338ec 100%);
-  box-shadow: 0 0 18px rgba(155, 81, 255, 0.35);
+  background: linear-gradient(135deg, #9d6bff 0%, var(--colorPrimario) 100%);
+  box-shadow: 0 0 18px rgba(124, 58, 237, 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.15rem;
-  color: #ffffff;
+  color: var(--colorText);
 }
 
 .title {
@@ -65,7 +65,7 @@
   font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: -0.3px;
-  color: #ffffff;
+  color: var(--colorText);
 }
 
 /* --- Navegación --- */
@@ -111,8 +111,8 @@
   flex: 1;
   max-width: 390px;
   min-width: 160px;
-  background-color: #161820;
-  border: 1px solid #242734;
+  background-color: var(--colorInputs);
+  border: 1px solid var(--colorTarjeta);
   border-radius: 12px;
   padding: 6px 10px 6px 14px;
   gap: 10px;
@@ -125,7 +125,7 @@
 .searchBtn {
   background: none;
   border: none;
-  color: #6b7285;
+  color: var(--colorLinks);
   cursor: pointer;
   padding: 0;
   display: flex;
@@ -138,18 +138,18 @@
   background: transparent;
   border: none;
   outline: none;
-  color: #e6e9f2;
+  color: var(--colorText);
   font-size: 0.88rem;
 }
 
 .searchInput::placeholder {
-  color: #6b7285;
+  color: var(--colorLinks);
 }
 
 .shortcut {
-  background-color: #1f222d;
+  background-color: var(--colorTarjeta);
   border: 1px solid #2d3142;
-  color: #8e95a8;
+  color: #94a3b8;
   font-size: 0.72rem;
   padding: 3px 7px;
   border-radius: 6px;
@@ -218,10 +218,12 @@
 
 .favBtn .badge {
   background-color: #ef233c;
+  color: var(--colorText);
 }
 
 .cartBtn .badge {
-  background-color: #7c3aed;
+  background-color: var(--colorPrimario);
+  color: var(--colorText);
 }
 
 /* --- Perfil de Usuario --- */
@@ -238,7 +240,7 @@
   height: 36px;
   border-radius: 10px;
   object-fit: cover;
-  border: 1.5px solid #4c2a85;
+  border: 1.5px solid var(--colorPrimario);
   flex-shrink: 0;
 }
 
@@ -251,7 +253,7 @@
 .username {
   font-size: 0.88rem;
   font-weight: 600;
-  color: #f4f6fb;
+  color: var(--colorText);
   white-space: nowrap;
 }
 
@@ -260,20 +262,20 @@
   align-items: center;
   gap: 5px;
   font-size: 0.72rem;
-  color: #9be126;
+  color: var(--colorEtiqueta);
   white-space: nowrap;
 }
 
 .statusDot {
   width: 6px;
   height: 6px;
-  background-color: #9be126;
+  color: var(--colorEtiqueta);
   border-radius: 50%;
 }
 
 .chevron {
   font-size: 0.7rem;
-  color: #6b7285;
+  color: var(--colorLinks);
   margin-left: 2px;
 }
 
@@ -330,8 +332,8 @@
     top: calc(100% + 6px);
     left: 16px;
     width: 195px;
-    background-color: #11131b;
-    border: 1px solid #242734;
+    background-color: var(--colorTarjeta);
+    border: 1px solid var(--colorInputs);
     border-radius: 10px;
     padding: 5px;
     z-index: 50;
@@ -461,8 +463,8 @@
     top: calc(100% + 6px);
     left: 12px;
     width: 195px;
-    background-color: #11131b;
-    border: 1px solid #242734;
+    background-color: var(--colorTarjeta);
+    border: 1px solid var(--colorInputs);
     border-radius: 10px;
     padding: 5px;
     z-index: 50;
