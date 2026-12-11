@@ -20,6 +20,7 @@ img {
 .info {
   display: flex;
   justify-content: space-between;
+  margin-bottom: 0.7rem;
 }
 
 .buttons {
@@ -62,4 +63,22 @@ img {
 
 .price_box {
   align-content: end;
+}
+
+@media (min-width: 1024px){
+  .card {
+    display: flex;
+  }
+
+  .img {
+    width: 20%;
+    margin-right: 1rem;
+  }
+
+  .info_con {
+    width: 80%;
+    display: block;
+    align-content: space-between;
+  }
+
 }

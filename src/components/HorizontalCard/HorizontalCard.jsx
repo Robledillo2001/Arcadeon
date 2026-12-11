@@ -23,7 +23,7 @@ function HorizontalCard ({image, title, genre, edition, platform, price}) {
                 </div>
                 <div className={styles.buttons}>        
                     {/* componente switch */}
-                    <SwitchButton text={['Para mi', 'Regalo', 'vender']} value={['personal','gift', 'vendidos']} />
+                    <SwitchButton text={['Para mi', 'Regalo']} value={['personal','gift']} />
                     <div>
                         <button className={styles.like_btn}></button>
                         <button className={styles.delete_btn}></button>

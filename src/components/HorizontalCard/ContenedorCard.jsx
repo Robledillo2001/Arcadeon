@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react"
 import HorizontalCard from "./HorizontalCard"
+import styles from "./ContenedorCard.module.css"
 
 function ContenedorCard () {
 
@@ -18,7 +19,7 @@ function ContenedorCard () {
 
     return (
         <>
-            <section>
+            <section className={styles.container}>
                 {products.map((product) => <HorizontalCard key={product.id} {...product}/>)}
             </section>
         </>
