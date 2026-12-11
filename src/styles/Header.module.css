@@ -1,34 +1,84 @@
 .header {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 20px;
   padding: 12px 24px;
-  background-color: #0b0c12;
-  color: #ffffff;
+  background-color: #090b10;
+  border-bottom: 1px solid #151822;
+  color: #f4f6fb;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* --- Marca, Logo y Botón Hamburguesa --- */
+.brandGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.menuBtn {
+  display: none;
+  background-color: #161820;
+  border: 1px solid #242734;
+  color: #e6e9f2;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  font-size: 1rem;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.menuBtn:hover {
+  background-color: #1f222d;
+  border-color: #363b4e;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
-.logo {
-  width: 32px;
-  height: 32px;
-  object-fit: contain;
+.logoWrapper {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #b56bff 0%, #8338ec 100%);
+  box-shadow: 0 0 18px rgba(155, 81, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  color: #ffffff;
 }
 
 .title {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: #ffffff;
+}
+
+/* --- Navegación --- */
+.nav {
+  display: flex;
+  align-items: center;
+  min-width: 0;
 }
 
 .navList {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 6px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -36,68 +86,402 @@
 
 .navItem {
   cursor: pointer;
-  padding: 6px 12px;
-  border-radius: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  color: #8b92a5;
+  white-space: nowrap;
+  transition: all 0.2s ease;
 }
 
+.navItem:hover {
+  color: #e6e9f2;
+}
+
+.navItem.active {
+  background-color: #1c1e24;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* --- Buscador --- */
 .searchForm {
   display: flex;
   align-items: center;
   flex: 1;
-  max-width: 420px;
-  background-color: #13151e;
-  border-radius: 10px;
-  padding: 6px 12px;
-  gap: 8px;
+  max-width: 390px;
+  min-width: 160px;
+  background-color: #161820;
+  border: 1px solid #242734;
+  border-radius: 12px;
+  padding: 6px 10px 6px 14px;
+  gap: 10px;
+}
+
+.searchForm:focus-within {
+  border-color: #363b4e;
 }
 
 .searchBtn {
   background: none;
   border: none;
-  color: inherit;
+  color: #6b7285;
   cursor: pointer;
+  padding: 0;
+  display: flex;
+  flex-shrink: 0;
 }
 
 .searchInput {
   flex: 1;
+  min-width: 0;
   background: transparent;
   border: none;
   outline: none;
-  color: inherit;
+  color: #e6e9f2;
+  font-size: 0.88rem;
 }
 
+.searchInput::placeholder {
+  color: #6b7285;
+}
+
+.shortcut {
+  background-color: #1f222d;
+  border: 1px solid #2d3142;
+  color: #8e95a8;
+  font-size: 0.72rem;
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-family: monospace;
+}
+
+/* --- Botones y Acciones --- */
 .actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 18px;
+  flex-shrink: 0;
 }
 
-.adminBtn,
+.adminBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #241e10;
+  border: 1px solid #594616;
+  color: #f4c430;
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s;
+}
+
+.adminBtn:hover {
+  background-color: #2e2614;
+}
+
 .iconBtn {
   position: relative;
   background: none;
   border: none;
-  color: inherit;
+  color: #c7cddb;
+  font-size: 1.15rem;
   cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.iconBtn:hover {
+  color: #ffffff;
 }
 
 .badge {
   position: absolute;
-  top: -6px;
-  right: -8px;
-  font-size: 11px;
-  padding: 1px 5px;
+  top: -5px;
+  right: -7px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 999px;
+  color: #ffffff;
+}
+
+.favBtn .badge {
+  background-color: #ef233c;
+}
+
+.cartBtn .badge {
   background-color: #7c3aed;
 }
 
+/* --- Perfil de Usuario --- */
 .profile {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  cursor: pointer;
+  padding-left: 4px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1.5px solid #4c2a85;
+  flex-shrink: 0;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
 }
 
 .username {
-  margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #f4f6fb;
+  white-space: nowrap;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  color: #9be126;
+  white-space: nowrap;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  background-color: #9be126;
+  border-radius: 50%;
+}
+
+.chevron {
+  font-size: 0.7rem;
+  color: #6b7285;
+  margin-left: 2px;
+}
+
+/* =========================================
+   TABLET (769px hasta 1100px):
+   Buscador al lado del logo + menú hamburguesa
+   ========================================= */
+@media (max-width: 1100px) and (min-width: 769px) {
+  .header {
+    padding: 12px 16px;
+    gap: 12px;
+  }
+
+  .brandGroup {
+    order: 1;
+  }
+
+  .menuBtn {
+    display: flex;
+  }
+
+  .searchForm {
+    order: 2;
+    flex: 0 1 190px;
+    max-width: 190px;
+    min-width: 120px;
+    margin-right: auto;
+    padding: 4px 8px 4px 10px;
+    gap: 6px;
+    border-radius: 10px;
+  }
+
+  .searchInput {
+    font-size: 0.8rem;
+  }
+
+  .shortcut {
+    display: none;
+  }
+
+  .actions {
+    order: 3;
+    gap: 12px;
+  }
+
+  .adminBtn {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 16px;
+    width: 195px;
+    background-color: #11131b;
+    border: 1px solid #242734;
+    border-radius: 10px;
+    padding: 5px;
+    z-index: 50;
+  }
+
+  .nav.navOpen {
+    display: block;
+  }
+
+  .navList {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+  }
+
+  .navItem {
+    padding: 6px 10px;
+    font-size: 0.82rem;
+    border-radius: 8px;
+  }
+}
+
+/* =========================================
+   MÓVIL (hasta 768px):
+   Todo en una misma línea + menú hamburguesa desplegable
+   ========================================= */
+@media (max-width: 768px) {
+  .header {
+    flex-wrap: nowrap;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .brandGroup {
+    order: 1;
+    gap: 6px;
+  }
+
+  .menuBtn {
+    display: flex;
+    width: 30px;
+    height: 30px;
+    font-size: 0.9rem;
+  }
+
+  .brand {
+    gap: 6px;
+  }
+
+  .logoWrapper {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    font-size: 0.95rem;
+  }
+
+  .title {
+    font-size: 0.98rem;
+  }
+
+  /* Buscador compacto en la misma fila */
+  .searchForm {
+    order: 2;
+    flex: 1 1 auto;
+    max-width: none;
+    min-width: 70px;
+    padding: 4px 8px;
+    gap: 5px;
+    border-radius: 9px;
+  }
+
+  .searchInput {
+    font-size: 0.78rem;
+  }
+
+  .shortcut {
+    display: none;
+  }
+
+  .actions {
+    order: 3;
+    gap: 8px;
+  }
+
+  .adminBtn span {
+    display: none;
+  }
+
+  .adminBtn {
+    padding: 6px 8px;
+    font-size: 0.78rem;
+  }
+
+  .iconBtn {
+    font-size: 1rem;
+    padding: 2px;
+  }
+
+  .badge {
+    min-width: 15px;
+    height: 15px;
+    font-size: 0.62rem;
+    top: -4px;
+    right: -6px;
+  }
+
+  .userInfo,
+  .chevron {
+    display: none;
+  }
+
+  .profile {
+    padding-left: 0;
+    gap: 0;
+  }
+
+  .avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+  }
+
+  /* Menú hamburguesa flotante debajo de la barra */
+  .nav {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 12px;
+    width: 195px;
+    background-color: #11131b;
+    border: 1px solid #242734;
+    border-radius: 10px;
+    padding: 5px;
+    z-index: 50;
+  }
+
+  .nav.navOpen {
+    display: block;
+  }
+
+  .navList {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    width: 100%;
+  }
+
+  .navItem {
+    padding: 6px 10px;
+    font-size: 0.82rem;
+    border-radius: 8px;
+  }
 }

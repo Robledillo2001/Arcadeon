@@ -1,0 +1,5 @@
+.background {
+  background-color: var(--colorFondo);
+  padding: 20px;
+  text-align: center;
+}
