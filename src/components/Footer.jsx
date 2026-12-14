@@ -1,5 +1,5 @@
 
-import styles from '../styles/Header.module.css';
+import styles from '../styles/Footer.module.css';
 
 function Footer() {
      return (
