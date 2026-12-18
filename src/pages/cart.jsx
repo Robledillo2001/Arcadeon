@@ -64,6 +64,7 @@ export default function Cart(){
                             <option value="">Precio: menor a mayor</option>
                             <option value="">Nombre (A-Z)</option>
                         </select>
+                        <Button view={"flex"} text={"Vaciar"} icon={"basura" } />
                         <Button view={"morado"} text={"Vaciar"} icon={"basura" } />
                         <Button view={"morado_claro"} text={"Vaciar"} icon={"basura" } />
                         <Button view={"invisible"} text={"Vaciar"} icon={"basura" } />

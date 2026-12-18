@@ -5,7 +5,7 @@ import styles from './Button.module.css'
 export default function Button({view, icon, text, func}){
 
     const estilos = {
-        'flex' : [],
+        'flex' : [styles.btn_flex, styles.purple, 'inter_body', 'textWhite'],
         'morado' : [styles.btn, styles.purple, 'inter_body ', 'textWhite'],
         'morado_claro' : [styles.btn, styles.purple_ligth, 'inter_body', 'textPurple'], 
         'invisible': [styles.btn , styles.invisible, 'inter_body', 'mutedText'],
