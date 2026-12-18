@@ -2,7 +2,7 @@ import {useEffect, useState} from 'react'
 import styles from './SwitchButton.module.css'
 import classNames from 'classnames';
 
-export default function SwitchButton ({text, value}) {
+export default function SwitchButton ({text, value, icon}) {
 
     const [isActive, setisActive] = useState('personal')
 
@@ -16,9 +16,10 @@ export default function SwitchButton ({text, value}) {
                 {text.map((text, i) => (
                     <button key={i} className={classNames(
                         'inter_body', styles.btn, {[styles.active] : isActive === value[i]})} 
-                        onClick={() => setisActive(value[i]) } > {text} </button>
+                        onClick={() => setisActive(value[i]) } >  { icon && <i className={classNames(icon[i])}></i> } {text} </button>
                 ))}
             </div>
         </>
     )
+    
 }

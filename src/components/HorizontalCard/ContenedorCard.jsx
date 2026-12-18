@@ -5,7 +5,7 @@ import styles from "./ContenedorCard.module.css"
 function ContenedorCard () {
 
     const [products , setProducts] = useState([])
-    
+    const [isFor, setisFor] = useState([])
     useEffect(() => {
         fetch('/product.json')
         .then((res) => res.json())
@@ -17,10 +17,11 @@ function ContenedorCard () {
     }, [])
 
 
+
     return (
         <>
             <section className={styles.container}>
-                {products.map((product) => <HorizontalCard key={product.id} {...product}/>)}
+                {products.map((product) => <HorizontalCard key={product.id}  {...product}/>)}
             </section>
         </>
     )

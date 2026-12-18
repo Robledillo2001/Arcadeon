@@ -65,6 +65,14 @@ img {
   align-content: end;
 }
 
+/* Buttons */
+
+.btn_con {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
 @media (min-width: 1024px){
   .card {
     display: flex;
