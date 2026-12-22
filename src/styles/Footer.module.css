@@ -52,13 +52,19 @@
 }
 
 .column a {
+ display: inline-block;
+  margin-left: -8px;
+  padding: 4px 8px;
+  border-radius: 6px;
   color: var(--colorText);
   font-size: 12px;
   text-decoration: none;
+  transition: background-color 0.2s ease;
 }
 
-.column a:hover {
-  color: var(--colorText);
+.column a:hover,
+.column a:focus-visible {
+  background-color: #1f222d;
 }
 
 .copyright {

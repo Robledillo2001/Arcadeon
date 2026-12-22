@@ -42,3 +42,16 @@
     font-size: 18px;
     font-style: normal;
 }
+
+/* Variables de color */
+html,
+body,
+#root {
+  min-height: 100vh;
+  background-color: var(--colorFondo);
+}
+
+body {
+  margin: 0;
+  color: var(--colorText);
+}

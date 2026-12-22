@@ -95,7 +95,8 @@
 }
 
 .navItem:hover {
-  color: #e6e9f2;
+  background-color: #1c1e24;
+  color: #ffffff;
 }
 
 .navItem.active {
@@ -103,7 +104,6 @@
   color: #ffffff;
   font-weight: 500;
 }
-
 /* --- Buscador --- */
 .searchForm {
   display: flex;
@@ -127,7 +127,8 @@
   border: none;
   color: var(--colorLinks);
   cursor: pointer;
-  padding: 0;
+ 
+ padding: 0;
   display: flex;
   flex-shrink: 0;
 }

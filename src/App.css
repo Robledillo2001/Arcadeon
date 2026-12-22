@@ -3,3 +3,122 @@ body {
     padding: 0;
     font-family: "Inter", sans-serif;
 }
+.banner {
+  position: relative;
+  max-width: 835px;
+  height: 303px;
+  margin: 24px auto;
+  overflow: hidden;
+  border: 1px solid #20232c;
+  border-radius: 17px;
+
+  /* La primera capa oscurece la imagen para que se lea el texto. */
+  background-image:
+    linear-gradient(90deg, #090b10 0%, #090b10aa 48%, #090b1020 100%),
+    url('/images/forja-carmesi.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.bannerTexto {
+  position: absolute;
+  left: 30px;
+  bottom: 28px;
+  max-width: 440px;
+}
+
+.bannerTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.bannerTags span {
+  padding: 4px 8px;
+  border-radius: 20px;
+  background: #25272d;
+  color: #fff;
+  font-size: 9px;
+}
+
+.newTags .newTag {
+  background: #c8ff23;
+  color: #111;
+}
+
+.featured h1 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: 38px;
+  line-height: 1;
+}
+
+.featured p {
+  color: #e0e4eb;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.featuredActions,
+.thumbnails {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.featuredActions button,
+.thumbnails button {
+  padding: 8px 12px;
+  border: 1px solid #393d49;
+  border-radius: 8px;
+  background: #20242d;
+  color: #fff;
+  cursor: pointer;
+}
+
+.featuredActions .addButton {
+  background: #8054ff;
+  border-color: #8054ff;
+}
+
+.thumbnails {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+}
+
+.thumb {
+  width: 38px;
+  height: 24px;
+  border: 1px solid #596070;
+  border-radius: 5px;
+}
+
+.thumbOne { background: linear-gradient(135deg, #ff6138, #311322); }
+.thumbTwo { background: linear-gradient(135deg, #2776a8, #101b3d); }
+.thumbThree { background: linear-gradient(135deg, #a6528c, #25204f); }
+.thumbFour { background: linear-gradient(135deg, #26a4b0, #12253e); }
+
+@media (max-width: 600px) {
+  .featured {
+    height: 360px;
+    margin: 16px;
+  }
+
+  .featuredCopy {
+    right: 16px;
+    bottom: 20px;
+    left: 16px;
+  }
+
+  .featured h1 {
+    font-size: 32px;
+  }
+
+  .thumbnails {
+    top: 16px;
+    right: 16px;
+    bottom: auto;
+  }
+}
