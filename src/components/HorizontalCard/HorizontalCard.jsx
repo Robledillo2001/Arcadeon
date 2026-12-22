@@ -1,7 +1,7 @@
 
 import Button from '../button/Button'
 import styles from './HorizontalCard.module.css'
-import SwitchButton from './SwitchButton'
+import SwitchButton from '../switchbutton/SwitchButton'
 
 function HorizontalCard ({ onLike, onDelete, ...product}) {
 

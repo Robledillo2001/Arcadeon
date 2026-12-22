@@ -56,26 +56,27 @@
 
 .invisible {
     padding: 0.5rem;
-    padding-inline: 1rem;
+    padding-inline: 0.7rem;
     border: 1.5px solid transparent;
     border-radius: 8px;
 }
 
 .invisible:hover {
-    border-color: var(--colorInputs);
+    background-color: color-mix(in srgb, var(--colorGray) 8%, transparent);
+    color: var(--colorText);
 }
 
 /* button styles invisible_borrar */
 
 .danger {
     padding: 0.5rem;
-    padding-inline: 1rem;
+    padding-inline: 0.6rem;
     border-radius: 8px;
 }
 
 .danger:hover{
-    background-color: rgba(235, 26, 26, 0.411);
-    color: red;
+    background-color: rgba(224, 35, 35, 0.219);
+    color: rgb(235, 95, 95);
 }
 
 /* button gris */
@@ -101,7 +102,7 @@
     border: 1px solid var(--colorInputs);
     border-radius: 8px;
     padding: 0.5rem;
-    padding-inline: 1rem;
+    padding-inline: 0.6rem;
     background-color: color-mix(in srgb, var(--colorTarjetas) 25%, transparent);
 }
 
@@ -116,7 +117,7 @@
     border: 1px solid var(--colorInputs);
     border-radius: 8px;
     padding: 0.5rem;
-    padding-inline: 1rem;
+    padding-inline: 0.6rem;
     background-color: color-mix(in srgb, var(--colorBase) 100%, transparent);
 }
 

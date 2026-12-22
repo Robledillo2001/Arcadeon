@@ -25,7 +25,7 @@ export default function Cart(){
     }
 
     const deleteCart = (data) => {
-        // cambiar setProducts y product a Cart esto es para probar si funciona
+        // cambiar setProducts y products a Cart esto es para probar si funciona
         setProducts(products.filter((e) => e.id !== data.id))
     }
 
@@ -53,10 +53,12 @@ export default function Cart(){
                     <span className={styles.n}>3</span>
                     <span className={classNames(styles.span_text)}>Confirmación</span>
                 </section>
-                <section>
-                    <h1 className={classNames('inter_title')}>Tu carrito</h1>
-                    <p>productos</p>
-                    <div className={classNames(styles.select_con)}>
+                <section className={classNames(styles.grid_title)}>
+                    <div className={classNames(styles.grid_1)}>
+                        <h1 className={classNames('inter_title')}>Tu carrito</h1>
+                        <p className={classNames('mutedText')}> { products.length } { products.length === 1 ? "producto" : "productos"}</p>
+                    </div>
+                    <div className={classNames(styles.select_con, styles.grid_2)}>
                         <label className={classNames('inter_body', styles.label_drop)} htmlFor="pais">Ordenar por</label>
                         <select className={classNames(styles.drop)} name="" id="pais"> 
                             <option value="">Fecha añadido <i className={classNames("fa-solid fa-angle-down")}></i></option>
