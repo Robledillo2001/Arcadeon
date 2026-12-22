@@ -1,0 +1,126 @@
+.btn_flex {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: content-box;
+    gap: 5px;
+    width: 100%;
+}
+
+.btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: content-box;
+    gap: 5px;
+}
+/* button morado */
+
+.purple {
+    padding: 0.5rem;
+    padding-inline: 1rem;
+    border: 1px solid var(--colorInputs);
+    border-radius: 8px;
+    background-color: var(--colorPrimario);
+}
+
+.purple:hover {
+    background-color: #671be8;
+}
+
+/* button morado_claro */
+
+.purple_ligth {
+    background-color:  color-mix(in srgb, var(--colorPrimario) 20%, transparent);
+    padding: 0.5rem;
+    padding-inline: 1rem;
+    border-radius: 8px;
+}
+
+
+.purple_ligth:hover {
+    color: var(--colorText);
+    background-color: color-mix(in srgb, var(--colorPrimario) 100%, transparent);
+}
+
+
+/* Button invisible */
+
+.invisible {
+    padding: 0.5rem;
+    padding-inline: 1rem;
+    border: 1.5px solid transparent;
+    border-radius: 8px;
+}
+
+.invisible:hover {
+    border-color: var(--colorInputs);
+}
+
+/* button styles invisible_borrar */
+
+.danger {
+    padding: 0.5rem;
+    padding-inline: 1rem;
+    border-radius: 8px;
+}
+
+.danger:hover{
+    background-color: rgba(235, 26, 26, 0.411);
+    color: red;
+}
+
+/* button gris */
+
+.gray {
+    padding: 0.5rem;
+    padding-inline: 1rem;
+    border-radius: 8px;
+    background-color: color-mix(in srgb, var(--colorGray) 15%, transparent);
+}
+
+.gray:hover {
+    background-color: color-mix(in srgb, var(--colorGray) 25%, transparent) ;
+}
+
+.borderWhite {
+    border: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+/* button transparente */
+
+.transparent {
+    border: 1px solid var(--colorInputs);
+    border-radius: 8px;
+    padding: 0.5rem;
+    padding-inline: 1rem;
+    background-color: color-mix(in srgb, var(--colorTarjetas) 25%, transparent);
+}
+
+
+.transparent:hover {
+    background-color: color-mix(in srgb, var(--colorBase) 75%, transparent);
+}
+
+/* button transparente_gray */
+
+.transparent_gray {
+    border: 1px solid var(--colorInputs);
+    border-radius: 8px;
+    padding: 0.5rem;
+    padding-inline: 1rem;
+    background-color: color-mix(in srgb, var(--colorBase) 100%, transparent);
+}
+
+
+.transparent_gray:hover {
+    background-color: color-mix(in srgb, var(--colorInputs) 45%, transparent);
+}
