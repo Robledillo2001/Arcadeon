@@ -1,0 +1,106 @@
+.xplore {
+  padding: 2.5rem 1.5rem;
+  color: var(--colorText);
+  background-color: var(--colorFondo);
+}
+
+.xplore > h1 {
+  margin: 0;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--colorText);
+}
+
+.xplore > p {
+  margin: 0.5rem 0 1.75rem;
+  font-size: 0.95rem;
+  color: var(--colorLinks);
+}
+
+.categorias {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.categoria {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 195px;
+  padding: 1.25rem;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--colorInputs);
+  background-color: var(--colorTarjeta);
+  background-image: var(--bg-imagen);
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.categoria::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(11, 13, 20, 0.15) 0%, rgba(11, 13, 20, 0.9) 100%),
+    linear-gradient(90deg, rgba(11, 13, 20, 0.65) 0%, rgba(11, 13, 20, 0.15) 70%);
+  z-index: 0;
+}
+
+.categoria > * {
+  position: relative;
+  z-index: 1;
+}
+
+.categoria:hover {
+  transform: translateY(-3px);
+  border-color: var(--colorPrimario);
+  box-shadow: 0 10px 28px rgba(124, 58, 237, 0.18);
+}
+
+.categoria ion-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 0.75rem;
+  border-radius: 8px;
+  background-color: var(--colorInputs);
+  border: 1px solid rgba(248, 250, 252, 0.12);
+  color: var(--colorText);
+  font-size: 1rem;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.categoria:hover ion-icon {
+  color: var(--colorEtiqueta);
+  border-color: var(--colorPrimario);
+}
+
+.categoria h3 {
+  margin: 0;
+  color: var(--colorText);
+  line-height: 1.25;
+}
+
+.categoria span {
+  margin-top: 0.2rem;
+  color: var(--colorLinks);
+}
+
+@media (max-width: 1024px) {
+  .categorias {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .categorias {
+    grid-template-columns: 1fr;
+  }
+}

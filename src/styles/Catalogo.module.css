@@ -1,0 +1,296 @@
+.catalogo {
+  --colorFondo: #0B0D14;
+  --colorTarjeta: #131624;
+  --colorInputs: #1E2235;
+  --colorLinks: #94a3b8;
+  --colorPrimario: #7C3AED;
+  --colorEtiqueta: #A3E635;
+  --colorText: #F8FAFC;
+
+  background-color: var(--colorFondo);
+  color: var(--colorText);
+  padding: 24px 28px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.catalogo :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  color: var(--colorText);
+}
+
+.subtitulo {
+  margin: 6px 0 18px;
+  color: var(--colorLinks);
+  font-size: 0.95rem;
+}
+
+/* Contenedor principal: barra lateral a la izquierda + juegos a la derecha */
+.contenido {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-top: 20px;
+}
+
+/* Mantiene el formulario visible al hacer scroll por el catálogo */
+.contenido > form,
+.contenido > aside {
+  position: sticky;
+  top: 20px;
+}
+
+/* Zona derecha */
+.zonaJuegos {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.barraResultados {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.totalResultados {
+  font-size: 0.88rem;
+  color: var(--colorLinks);
+}
+
+.selectOrden {
+  background-color: var(--colorInputs);
+  color: var(--colorText);
+  border: 1px solid color-mix(in srgb, var(--colorText) 12%, transparent);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.selectOrden:focus-visible {
+  outline: 2px solid var(--colorPrimario);
+  outline-offset: 2px;
+}
+
+.gridJuegos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.vacio {
+  margin: 0;
+  padding: 32px;
+  text-align: center;
+  border-radius: 16px;
+  background-color: var(--colorTarjeta);
+  border: 1px solid color-mix(in srgb, var(--colorText) 8%, transparent);
+  color: var(--colorLinks);
+}
+
+/* Tarjetas de juego */
+.card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--colorTarjeta);
+  border: 1px solid color-mix(in srgb, var(--colorText) 8%, transparent);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--colorPrimario) 55%, transparent);
+}
+
+.portadaWrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background-color: var(--colorInputs);
+  overflow: hidden;
+}
+
+.portada {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.badgeDescuento {
+  background-color: var(--colorEtiqueta);
+  color: var(--colorFondo);
+}
+
+.badgeEstado {
+  background-color: color-mix(in srgb, var(--colorFondo) 82%, transparent);
+  border: 1px solid color-mix(in srgb, var(--colorText) 18%, transparent);
+  color: var(--colorText);
+}
+
+.favorito {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--colorText) 14%, transparent);
+  background-color: color-mix(in srgb, var(--colorFondo) 75%, transparent);
+  color: var(--colorText);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.favorito:hover {
+  transform: scale(1.06);
+}
+
+.favoritoActivo {
+  color: #f43f5e;
+}
+
+.cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  flex: 1;
+}
+
+.generos {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--colorLinks);
+}
+
+.cuerpo :is(h1, h2, h3, h4, h5, h6) {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--colorLinks);
+}
+
+.valoracion {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--colorText);
+}
+
+.valoracion ion-icon {
+  color: var(--colorEtiqueta);
+}
+
+.resenas {
+  color: var(--colorLinks);
+}
+
+.idiomas {
+  display: flex;
+  gap: 4px;
+}
+
+.codigoIdioma {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: var(--colorInputs);
+  color: var(--colorLinks);
+  font-size: 0.66rem;
+  font-weight: 600;
+}
+
+.pie {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.precios {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.tachado {
+  font-size: 0.72rem;
+  color: var(--colorLinks);
+  text-decoration: line-through;
+}
+
+.precioActual {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--colorText);
+}
+
+.btnAccion {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--colorPrimario) 55%, var(--colorText));
+  background-color: color-mix(in srgb, var(--colorPrimario) 24%, var(--colorInputs));
+  color: var(--colorText);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btnAccion:hover {
+  background-color: var(--colorPrimario);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .contenido {
+    grid-template-columns: 1fr;
+  }
+
+  .contenido > form,
+  .contenido > aside {
+    position: static;
+  }
+
+  .gridJuegos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .gridJuegos {
+    grid-template-columns: 1fr;
+  }
+}

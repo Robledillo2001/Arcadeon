@@ -1,0 +1,101 @@
+.filtros {
+  --colorFondo: #0B0D14;
+  --colorTarjeta: #131624;
+  --colorInputs: #1E2235;
+  --colorLinks: #94a3b8;
+  --colorPrimario: #7C3AED;
+  --colorEtiqueta: #A3E635;
+  --colorText: #F8FAFC;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: none; /* Firefox */
+}
+
+.filtros::-webkit-scrollbar {
+  display: none; /* Chrome, Edge, Safari */
+}
+
+/* Chip base */
+.categoria {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--colorText) 9%, transparent);
+  background-color: var(--colorTarjeta);
+  color: var(--colorText);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.15s ease;
+}
+
+.categoria:hover {
+  background-color: var(--colorInputs);
+  border-color: color-mix(in srgb, var(--colorText) 18%, transparent);
+}
+
+.categoria:focus-visible {
+  outline: 2px solid var(--colorPrimario);
+  outline-offset: 2px;
+}
+
+/* Evita saltos de línea por los estilos por defecto de Heading */
+.categoria :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1;
+  color: inherit;
+}
+
+.categoria ion-icon {
+  font-size: 1.05rem;
+  color: var(--colorLinks);
+  --ionicon-stroke-width: 36px;
+}
+
+.contador {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--colorLinks);
+  line-height: 1;
+}
+
+/* Categoría activa */
+.activa {
+  background: linear-gradient(
+    135deg,
+    var(--colorPrimario) 0%,
+    color-mix(in srgb, var(--colorPrimario) 82%, var(--colorText)) 100%
+  );
+  border-color: color-mix(in srgb, var(--colorPrimario) 65%, var(--colorText));
+  color: var(--colorText);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--colorPrimario) 42%, transparent);
+}
+
+.activa:hover {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--colorPrimario) 90%, var(--colorText)) 0%,
+    var(--colorPrimario) 100%
+  );
+}
+
+.activa ion-icon {
+  color: var(--colorText);
+}
+
+.activa .contador {
+  color: var(--colorEtiqueta);
+}
