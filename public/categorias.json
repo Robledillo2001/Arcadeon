@@ -1,0 +1,52 @@
+{
+  "categorias": [
+    {
+      "nombre": "Accion",
+      "juegos": 612,
+      "icono": "contract-outline",
+      "imagen": "images/Accion.JPG"
+    },
+    {
+      "nombre": "RPG",
+      "juegos": 384,
+      "icono": "eyedrop-outline",
+      "imagen": "images/RPG.JPG"
+    },
+    {
+      "nombre": "Estrategia",
+      "juegos": 251,
+      "icono": "map-outline",
+      "imagen": "images/Estrategia.JPG"
+    },
+    {
+      "nombre": "Aventura",
+      "juegos": 440,
+      "icono": "rocket-outline",
+      "imagen": "images/Aventura.JPG"
+    },
+    {
+      "nombre": "Simulacion",
+      "juegos": 298,
+      "icono": "fish-outline",
+      "imagen": "images/Simulacion.JPG"
+    },
+    {
+      "nombre": "Carreras",
+      "juegos": 97,
+      "icono": "car-sport-outline",
+      "imagen": "images/Carreras.JPG"
+    },
+    {
+      "nombre": "Terror",
+      "juegos": 143,
+      "icono": "logo-android",
+      "imagen": "images/Terror.JPG"
+    },
+    {
+      "nombre": "Indie",
+      "juegos": 905,
+      "icono": "heart-half",
+      "imagen": "images/Indie.JPG"
+    }
+  ]
+}
