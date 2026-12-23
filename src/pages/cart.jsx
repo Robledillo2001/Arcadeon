@@ -66,14 +66,14 @@ export default function Cart(){
                             <option value="">Precio: menor a mayor</option>
                             <option value="">Nombre (A-Z)</option>
                         </select>
-                        <Button view={"flex"} text={"Vaciar"} icon={"basura" } />
+                        {/* <Button view={"flex"} text={"Vaciar"} icon={"basura" } />
                         <Button view={"morado"} text={"Vaciar"} icon={"basura" } />
                         <Button view={"morado_claro"} text={"Vaciar"} icon={"basura" } />
-                        <Button view={"invisible"} text={"Vaciar"} icon={"basura" } />
+                        <Button view={"invisible"} text={"Vaciar"} icon={"basura" } /> */}
                         <Button view={"invisible_borrar"} text={"Vaciar"} icon={"basura" } />
-                        <Button view={"gris"} text={"Vaciar"} icon={"basura" } />
+                        {/* <Button view={"gris"} text={"Vaciar"} icon={"basura" } />
                         <Button view={"transparente"} text={"Vaciar"} icon={"basura" } />
-                        <Button view={"transparente_gris"} text={"Vaciar"} icon={"basura" } />
+                        <Button view={"transparente_gris"} text={"Vaciar"} icon={"basura" } /> */}
                     </div>
                 </section>
                 <section className={classNames(styles.cart_con)}>
