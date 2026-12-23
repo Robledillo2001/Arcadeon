@@ -1,32 +1,45 @@
 import styles from './Banner.module.css';
 import Button from '../button/Button';
+import {useState} from 'react';
 
-function Banner({
-  image,
-  title = 'GTA VI',
-  category = 'Simulación · Espacio',
-  release = 'Salió hace 2 días',
-  description = 'Jason y Lucía siempre han sabido que tienen todas las de perder, pero, cuando un golpe que parecía fácil sale mal, se ven atrapados en el lado más oscuro del lugar más soleado de EE. UU., en medio de una conspiración criminal que se extiende por todo el estado de Leónida, y obligados a depender más que nunca el uno del otro si quieren salir con vida.',
-  price = '29,99 €',
-  onAdd,
-}) {
+function Banner({ juegos = [], onAdd }) {
+    const [indiceSeleccionado, setIndiceSeleccionado] = useState(0);
+    const juego = juegos[indiceSeleccionado];
+
+    const irAnterior = () => {
+      setIndiceSeleccionado((indiceActual) =>
+      indiceActual === 0 ? juegos.length - 1 : indiceActual - 1
+      );
+    };
+
+    const irSiguiente = () => {
+      setIndiceSeleccionado((indiceActual) =>
+      indiceActual === juegos.length - 1 ? 0 : indiceActual + 1
+      );
+    };
+
+  if (!juego) {
+    return null;
+  }
+
+   
   return (
     <section className={styles.banner}>
-      <img className={styles.image} src={image} alt="" />
+      <img className={styles.image} src={juego.image} alt={juego.title} />
       <div className={styles.overlay} />
 
       <div className={styles.content}>
         <div className={styles.tags}>
           <span className={styles.newTag}>✦ Último lanzamiento</span>
-          <span>{category}</span>
-          <span>◷ {release}</span>
+          <span>{juego.category}</span>
+          <span>◷ {juego.release}</span>
         </div>
 
-        <h1>{title}</h1>
-        <p>{description}</p>
+        <h1>{juego.title}</h1>
+        <p>{juego.description}</p>
 
         <div className={styles.actions}>
-          <strong>{price}</strong>
+          <strong>{juego.price}</strong>
           <Button
             view="morado"
             icon="carrito"
@@ -34,19 +47,28 @@ function Banner({
             func={onAdd}
           />
           <Button view="gris" text="Ver juego" />
-          <Button view="transparente" icon="corazon_vacio" />
+          <Button view="gris" icon="corazon_vacio" />
         </div>
       </div>
 
-      <div className={styles.gallery} aria-label="Imágenes del juego">
-        <span className={styles.thumbOne} />
-        <span className={styles.thumbTwo} />
-        <span className={styles.thumbThree} />
-        <span className={styles.thumbFour} />
-        <Button view="transparente" icon="izquierda" />
-        <Button view="transparente" icon="derecha" />
+      <div className={styles.gallery} aria-label="Juegos destacados">
+        {juegos.slice(0, 4).map((juegoMiniatura, index) => (
+          <button
+            key={juegoMiniatura.title}
+            type="button"
+            className={`${styles.miniatura} ${
+              indiceSeleccionado === index ? styles.seleccionada : ''
+            }`}
+            onClick={() => setIndiceSeleccionado(index)} aria-label={`Mostrar ${juegoMiniatura.title}`} 
+            >
+            <img src={juegoMiniatura.image} alt="" />
+          </button>
+        ))}
+
+        <Button view="transparente_gris" icon="izquierda" func={irAnterior} />
+        <Button view="transparente_gris" icon="derecha" func={irSiguiente}   />
       </div>
-    </section>
+   </section>
   );
 }
 
