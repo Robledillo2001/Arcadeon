@@ -1,14 +1,23 @@
+
 import styles from './GameCard.module.css';
+import Button from '../button/Button';
 
 function GameCard({ image, title, etiqueta, release, category, rating, price, onAdd }) {
   return (
     <article className={styles.card}>
       <div className={styles.imageArea}>
-        <img className={styles.cover} src={image} alt={`Imagen de ${title}`} />
+        <img
+          className={styles.cover}
+          src={image}
+          alt={`Imagen de ${title}`}
+        />
+
         <span className={styles.etiqueta}>{etiqueta}</span>
-        <button className={styles.favorite} type="button" aria-label="Añadir a favoritos">
-          ♡
-        </button>
+
+        <div className={styles.favorite}>
+          <Button view="transparente" icon="corazon_vacio" />
+        </div>
+
         <span className={styles.release}>◷ {release}</span>
       </div>
 
@@ -22,11 +31,16 @@ function GameCard({ image, title, etiqueta, release, category, rating, price, on
 
         <div className={styles.bottomRow}>
           <strong className={styles.price}>{price}</strong>
-          <button className={styles.addButton} type="button" onClick={onAdd}>
-            ⬇ Obtener
-          </button>
+<div className={styles.addButton}>
+          <Button
+            view="morado_claro"
+            icon="carrito"
+            text="Añadir"
+            func={onAdd}
+          />
         </div>
       </div>
+</div>
     </article>
   );
 }

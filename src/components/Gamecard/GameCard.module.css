@@ -53,16 +53,20 @@
 }
 
 .favorite {
+  position: absolute;
   top: 12px;
   right: 12px;
+  z-index: 2;
+}
+
+.favorite button {
   width: 34px;
   height: 34px;
+  padding: 0;
   border: 0;
   border-radius: 50%;
   background: #090b10cc;
   color: white;
-  font-size: 22px;
-  cursor: pointer;
 }
 
 .release {
@@ -106,12 +110,15 @@
   font-size: 18px;
 }
 
-.addButton {
-  padding: 10px 16px;
+.addButton button {
+  padding: 8px 14px;
   border: 0;
   border-radius: 12px;
-  background: #211b3c;
+  background: rgba(124, 58, 237, 0.18);
   color: #a987ff;
-  font-weight: bold;
-  cursor: pointer;
+}
+
+.addButton button:hover {
+  background: rgba(124, 58, 237, 0.28);
+  color: #fff;
 }
