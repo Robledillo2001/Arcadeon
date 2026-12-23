@@ -2,17 +2,17 @@
     --colorFondo: #0B0D14 ;
     --colorTarjeta: #131624;
     --colorInputs: #1E2235;
-    --colorLinks:#94a3b8;
     --colorPrimario: #7C3AED;
     --colorEtiqueta: #A3E635;
     --colorText: #F8FAFC;
+    --colorGray: #9ca3af;
 }
 
 .inter_title {
     font-family: "Inter", sans-serif;
     font-optical-sizing: auto;
     font-weight: bold;
-    font-size: 20px;
+    font-size: 2rem;
     font-style: normal;
 }
 
@@ -43,15 +43,49 @@
     font-style: normal;
 }
 
-/* Variables de color */
-html,
-body,
-#root {
-  min-height: 100vh;
-  background-color: var(--colorFondo);
+.inter_gray {
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-weight:normal;
+    font-size: 13px;
+    font-style: normal;
+    color: var(--colorGray);
 }
 
-body {
+
+.accentText {
+  color: #a78bfa; /* Morado suave / lavanda brillante */
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.5;
   margin: 0;
+}
+
+.titleText {
+  color: #f9fafb; /* Blanco cálido / casi puro */
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+
+.mutedText {
+  color: #9ca3af; /* Gris medio con buen contraste sobre fondo oscuro */
+  font-size: 0.64rem;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.textWhite {
   color: var(--colorText);
+}
+
+.textPurple {
+  color: #a985e7 ;
 }
