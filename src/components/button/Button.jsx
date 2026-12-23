@@ -2,12 +2,12 @@ import classNames from "classnames";
 import styles from './Button.module.css'
 
 
-export default function Button({view, icon, text, func}){
+export default function Button({view, icon, text, type="button", disabled=false, func}){
 
     const estilos = {
         'flex' : [styles.btn_flex, styles.purple, 'inter_body', 'textWhite'],
-        'morado' : [styles.btn, styles.purple, 'inter_body ', 'textWhite'],
-        'morado_claro' : [styles.btn, styles.purple_ligth, 'inter_body', 'textPurple'], 
+        'morado' : [styles.btn, styles.purple, 'inter_body', 'textWhite'],
+        'morado_claro' : [styles.btn, styles.purple_light, 'inter_body', 'textPurple'], 
         'invisible': [styles.btn , styles.invisible, 'inter_body', 'mutedText'],
         'invisible_borrar': [styles.btn, styles.danger, 'inter_gray'],
         'gris': [styles.btn, styles.gray, styles.borderWhite, 'inter_body', 'textWhite'],
@@ -33,7 +33,7 @@ export default function Button({view, icon, text, func}){
 
     return (
         
-        <button onClick={func} className={classNames(estilos[view])}>{ icons[icon] && <i className={icons[icon]}></i> }{text}</button>
+        <button onClick={func}  className={classNames(estilos[view])} type={type} disabled={disabled}>{ icons[icon] && <i className={icons[icon]}></i> }{text}</button>
         
     )
 }

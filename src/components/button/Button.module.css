@@ -38,7 +38,7 @@
 
 /* button morado_claro */
 
-.purple_ligth {
+.purple_light {
     background-color:  color-mix(in srgb, var(--colorPrimario) 20%, transparent);
     padding: 0.5rem;
     padding-inline: 1rem;
