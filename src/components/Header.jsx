@@ -55,7 +55,7 @@ function Header() {
           placeholder="Buscar juegos por nombre..."
           className={styles.searchInput}
         />
-        <kbd className={styles.shortcut}>Ctrl K</kbd>
+        
       </form>
 
       {/* Acciones derecha */}

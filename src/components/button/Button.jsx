@@ -28,6 +28,9 @@ export default function Button({view, icon, text, func}){
    
 
 
+
+
+
     return (
         
         <button onClick={func} className={classNames(estilos[view])}>{ icons[icon] && <i className={icons[icon]}></i> }{text}</button>
