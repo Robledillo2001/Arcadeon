@@ -91,7 +91,7 @@ function Catalogo() {
 
   return (
     <section className={styles.catalogo}>
-      <Heading level={2}>Catálogo</Heading>
+      <Heading children="Catálogo" level={2} view="sinMargen" className={styles.tituloSeccion}/>
       <p className={styles.subtitulo}>
         Filtra por categoría, idioma, precio o géneros que no te interesan
       </p>

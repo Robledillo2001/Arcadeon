@@ -1,4 +1,3 @@
-
 .heading {
     font-family: inherit;
     font-weight: 700;
@@ -28,4 +27,21 @@
 
 .heading:global(h6) {
     font-size: 0.875rem;
+}
+
+/* Variantes (como `view` en Button) */
+.muted {
+    color: var(--colorLinks, #94a3b8);
+}
+
+.primary {
+    color: var(--colorPrimario, #7C3AED);
+}
+
+.accent {
+    color: var(--colorEtiqueta, #A3E635);
+}
+
+.sinMargen {
+    margin-bottom: 0;
 }
