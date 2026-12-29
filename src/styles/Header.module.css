@@ -73,6 +73,7 @@
   display: flex;
   align-items: center;
   min-width: 0;
+  flex-shrink: 0;
 }
 
 .navList {
@@ -108,14 +109,15 @@
 .searchForm {
   display: flex;
   align-items: center;
-  flex: 1;
-  max-width: 390px;
-  min-width: 160px;
+  flex: 1 1 520px;
+  max-width: 560px;
+  min-width: 180;
   background-color: var(--colorInputs);
   border: 1px solid var(--colorTarjeta);
   border-radius: 12px;
   padding: 6px 10px 6px 14px;
   gap: 10px;
+  overflow:hidden
 }
 
 .searchForm:focus-within {
@@ -281,6 +283,35 @@
 }
 
 /* =========================================
+   PANTALLAS MEDIANAS (1101px hasta 1300px)
+   ========================================= */
+@media (max-width: 1300px) and (min-width: 1101px) {
+  .header {
+    gap: 12px;
+    padding: 12px 16px;
+  }
+
+  .navItem {
+    padding: 8px 10px;
+    font-size: 0.86rem;
+  }
+
+  .searchForm {
+    flex: 1 1 280px;
+    max-width: 420px;
+    min-width: 160px;
+  }
+
+  .shortcut {
+    display: none;
+  }
+
+  .actions {
+    gap: 12px;
+  }
+}
+
+/* =========================================
    TABLET (769px hasta 1100px):
    Buscador al lado del logo + menú hamburguesa
    ========================================= */
@@ -300,12 +331,11 @@
 
   .searchForm {
     order: 2;
-    flex: 0 1 190px;
-    max-width: 190px;
-    min-width: 120px;
-    margin-right: auto;
-    padding: 4px 8px 4px 10px;
-    gap: 6px;
+    flex: 1 1 auto;
+    max-width: none;
+    min-width: 160px;
+    padding: 5px 10px 5px 12px;
+    gap: 8px;
     border-radius: 10px;
   }
 
