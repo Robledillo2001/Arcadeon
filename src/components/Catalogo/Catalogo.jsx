@@ -3,6 +3,7 @@ import styles from "./Catalogo.module.css";
 import CatalogoForm from "../CatalogoForm/CatalogoForm";
 import Heading from "../Heading/Heading";
 import FiltrosCat from "../FiltrosCat/FiltrosCat";
+import GameCard from "../Gamecard/GameCard";
 
 const FILTROS_INICIALES = {
   precioMax: 80,
@@ -18,19 +19,42 @@ function formatearEuro(valor) {
   return `${Number(valor).toFixed(2).replace(".", ",")} €`;
 }
 
-function Catalogo() {
+function normalizar(texto = "") {
+  return String(texto)
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
+function Catalogo({ categoriaActiva: categoriaProp, onChangeCategoria }) {
   const [juegos, setJuegos] = useState([]);
   const [cargando, setCargando] = useState(true);
-  const [categoriaActiva, setCategoriaActiva] = useState("Todos");
+  const [categoriaInterna, setCategoriaInterna] = useState("Todos");
   const [filtros, setFiltros] = useState(FILTROS_INICIALES);
   const [orden, setOrden] = useState("relevancia");
   const [favoritos, setFavoritos] = useState([]);
   const [carrito, setCarrito] = useState([]);
 
+  const categoriaActiva = categoriaProp ?? categoriaInterna;
+
+  const actualizarCategoria = (nuevaCat) => {
+    if (onChangeCategoria) {
+      onChangeCategoria(nuevaCat);
+    } else {
+      setCategoriaInterna(nuevaCat);
+    }
+  };
+
   useEffect(() => {
     fetch("/juegos.json")
-      .then((response) => response.json())
-      .then((data) => setJuegos(data.juegos ?? []))
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        return response.json();
+      })
+      .then((data) => setJuegos(Array.isArray(data?.juegos) ? data.juegos : []))
       .catch((error) => console.error("Error cargando juegos", error))
       .finally(() => setCargando(false));
   }, []);
@@ -41,7 +65,7 @@ function Catalogo() {
 
   const resetFiltro = () => {
     setFiltros(FILTROS_INICIALES);
-    setCategoriaActiva("Todos");
+    actualizarCategoria("Todos");
     setOrden("relevancia");
   };
 
@@ -58,7 +82,10 @@ function Catalogo() {
   };
 
   const juegosFiltrados = juegos.filter((juego) => {
-    if (categoriaActiva !== "Todos" && juego.categoria !== categoriaActiva) {
+    if (
+      normalizar(categoriaActiva) !== "todos" &&
+      normalizar(juego.categoria) !== normalizar(categoriaActiva)
+    ) {
       return false;
     }
     if (juego.precio > filtros.precioMax) return false;
@@ -91,14 +118,20 @@ function Catalogo() {
 
   return (
     <section className={styles.catalogo}>
-      <Heading children="Catálogo" level={2} view="sinMargen" className={styles.tituloSeccion}/>
+      <Heading
+        level={2}
+        view="sinMargen"
+        className={styles.tituloSeccion}
+      >
+        Catálogo
+      </Heading>
       <p className={styles.subtitulo}>
         Filtra por categoría, idioma, precio o géneros que no te interesan
       </p>
 
       <FiltrosCat
         categoriaActiva={categoriaActiva}
-        onSelectCategoria={setCategoriaActiva}
+        onSelectCategoria={actualizarCategoria}
       />
 
       <div className={styles.contenido}>
@@ -141,111 +174,37 @@ function Catalogo() {
                 const esGratis = juego.precio === 0;
                 const esFavorito = favoritos.includes(juego.id);
                 const enCarrito = carrito.some((item) => item.id === juego.id);
-                const idiomas = Array.isArray(juego.idiomas) ? juego.idiomas : [];
-                const idiomasVisibles = idiomas.slice(0, 3);
-                const idiomasExtra = Math.max(0, idiomas.length - 3);
+
+                const etiqueta = juego.descuento
+                  ? `${juego.descuento}%`
+                  : juego.badge ?? "";
+
+                const categoriaTexto =
+                  Array.isArray(juego.generos) && juego.generos.length > 0
+                    ? juego.generos.join(" · ")
+                    : juego.categoria;
+
+                const textoBoton = enCarrito
+                  ? "En carrito"
+                  : esGratis
+                    ? "Obtener"
+                    : "Añadir";
 
                 return (
-                  <article key={juego.id} className={styles.card}>
-                    <div className={styles.portadaWrap}>
-                      <img
-                        src={juego.imagen}
-                        alt={juego.titulo}
-                        className={styles.portada}
-                        loading="lazy"
-                      />
-
-                      {juego.descuento ? (
-                        <span className={`${styles.badge} ${styles.badgeDescuento}`}>
-                          -{juego.descuento}%
-                        </span>
-                      ) : (
-                        juego.badge && (
-                          <span className={`${styles.badge} ${styles.badgeEstado}`}>
-                            {juego.badge}
-                          </span>
-                        )
-                      )}
-
-                      <button
-                        type="button"
-                        aria-label={
-                          esFavorito
-                            ? `Quitar ${juego.titulo} de favoritos`
-                            : `Añadir ${juego.titulo} a favoritos`
-                        }
-                        onClick={() => filtroFav(juego.id)}
-                        className={`${styles.favorito} ${
-                          esFavorito ? styles.favoritoActivo : ""
-                        }`}
-                      >
-                        <ion-icon
-                          name={esFavorito ? "heart" : "heart-outline"}
-                          aria-hidden="true"
-                        />
-                      </button>
-                    </div>
-
-                    <div className={styles.cuerpo}>
-                      <p className={styles.generos}>
-                        {Array.isArray(juego.generos)
-                          ? juego.generos.join(" · ")
-                          : ""}
-                      </p>
-
-                      <Heading level={3}>{juego.titulo}</Heading>
-
-                      <div className={styles.meta}>
-                        <span className={styles.valoracion}>
-                          <ion-icon name="star" aria-hidden="true" />
-                          {Number(juego.valoracion).toFixed(1).replace(".", ",")}
-                          <span className={styles.resenas}>({juego.resenas})</span>
-                        </span>
-
-                        <div className={styles.idiomas}>
-                          {idiomasVisibles.map((codigo) => (
-                            <span key={codigo} className={styles.codigoIdioma}>
-                              {codigo}
-                            </span>
-                          ))}
-                          {idiomasExtra > 0 && (
-                            <span className={styles.codigoIdioma}>
-                              +{idiomasExtra}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-
-                      <div className={styles.pie}>
-                        <div className={styles.precios}>
-                          {!esGratis && juego.precioAnterior != null && (
-                            <span className={styles.tachado}>
-                              {formatearEuro(juego.precioAnterior)}
-                            </span>
-                          )}
-                          <span className={styles.precioActual}>
-                            {esGratis ? "Gratis" : formatearEuro(juego.precio)}
-                          </span>
-                        </div>
-
-                        <button
-                          type="button"
-                          onClick={() => addJuego(juego)}
-                          className={styles.btnAccion}
-                        >
-                          <ion-icon
-                            name={esGratis ? "download-outline" : "cart-outline"}
-                            aria-hidden="true"
-                          />
-                          {enCarrito
-                            ? "En carrito"
-                            : esGratis
-                              ? "Obtener"
-                              : "Añadir"}
-                        </button>
-                      </div>
-                    </div>
-                  </article>
+                  <GameCard
+                    key={juego.id}
+                    image={juego.imagen}
+                    title={juego.titulo}
+                    etiqueta={etiqueta}
+                    release={juego.fechaLanzamiento ?? juego.release ?? ""}
+                    category={categoriaTexto}
+                    rating={Number(juego.valoracion).toFixed(1).replace(".", ",")}
+                    price={esGratis ? "Gratis" : formatearEuro(juego.precio)}
+                    isFavourite={esFavorito}
+                    onToggleFavorite={() => filtroFav(juego.id)}
+                    addText={textoBoton}
+                    onAdd={() => addJuego(juego)}
+                  />
                 );
               })}
             </div>

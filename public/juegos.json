@@ -144,7 +144,7 @@
       "esMas18": false,
       "loTengo": false
     },
-   {
+    {
       "id": 10,
       "titulo": "Resident Evil Requiem",
       "categoria": "Terror",
@@ -165,7 +165,7 @@
       "titulo": "Midnight Club 3: DUB Edition Remix",
       "categoria": "Carreras",
       "generos": ["Carreras", "Mundo abierto"],
-      "imagen": "/img/midnight-club-3-remix.jpg",
+      "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRH06eG0pNQqYp10mfAWpDbsJqIElvqkNAl3ogDO6ZRGQ&s=10",
       "descuento": null,
       "badge": "Clásico",
       "valoracion": 4.9,
@@ -195,7 +195,7 @@
     {
       "id": 13,
       "titulo": "EA Sports FC 27",
-      "categoria": "Deportes",
+      "categoria": "Simulación",
       "generos": ["Deportes", "Simulación"],
       "imagen": "/img/ea-sports-fc-27.jpg",
       "descuento": null,
@@ -223,6 +223,6 @@
       "precio": 79.99,
       "esMas18": true,
       "loTengo": false
-    } 
+    }
   ]
 }

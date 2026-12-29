@@ -1,4 +1,5 @@
 import styles from "./CatalogoForm.module.css";
+import Button from "../button/Button"; // ajusta la ruta según tu carpeta
 
 const IDIOMAS = [
   { codigo: "ES", nombre: "Español", count: "1.802" },
@@ -63,9 +64,12 @@ function CatalogoForm({
           <ion-icon name="options-outline" aria-hidden="true" />
           Filtros
         </span>
-        <button type="button" className={styles.reset} onClick={onReset}>
-          Restablecer
-        </button>
+        <Button
+          view="invisible"
+          text="Restablecer"
+          func={onReset}
+          className={styles.reset}
+        />
       </div>
 
       {/* Precio máximo */}
@@ -126,14 +130,13 @@ function CatalogoForm({
           {GENEROS_OCULTABLES.map((genero) => {
             const oculto = estadoFiltros.generosOcultos.includes(genero);
             return (
-              <button
+              <Button
                 key={genero}
-                type="button"
-                onClick={() => toggleLista("generosOcultos", genero)}
+                view={oculto ? "morado_claro" : "transparente_gris"}
+                text={genero}
+                func={() => toggleLista("generosOcultos", genero)}
                 className={`${styles.chip} ${oculto ? styles.chipActivo : ""}`}
-              >
-                {genero}
-              </button>
+              />
             );
           })}
         </div>
@@ -146,14 +149,13 @@ function CatalogoForm({
           {VALORACIONES.map((item) => {
             const activa = estadoFiltros.valoracionMin === item.valor;
             return (
-              <button
+              <Button
                 key={item.etiqueta}
-                type="button"
-                onClick={() => onChange("valoracionMin", item.valor)}
+                view={activa ? "morado" : "transparente_gris"}
+                text={item.etiqueta}
+                func={() => onChange("valoracionMin", item.valor)}
                 className={`${styles.segBtn} ${activa ? styles.segActiva : ""}`}
-              >
-                {item.etiqueta}
-              </button>
+              />
             );
           })}
         </div>

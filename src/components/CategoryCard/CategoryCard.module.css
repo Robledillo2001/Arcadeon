@@ -1,0 +1,133 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 16 / 7.2;
+  min-height: 118px;
+  padding: 14px 16px;
+  background-color: var(--colorTarjeta);
+  border: 1px solid color-mix(in srgb, var(--colorText) 10%, transparent);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Capa de imagen que se agranda al pasar el ratón o enfocar con teclado */
+.fondo {
+  position: absolute;
+  inset: 0;
+  background-image: var(--bg-imagen, none);
+  background-size: cover;
+  background-position: center;
+  transform: scale(1);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Degradado oscuro inferior */
+.wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(11, 13, 20, 0.86) 0%,
+      rgba(11, 13, 20, 0.45) 55%,
+      rgba(11, 13, 20, 0.2) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(11, 13, 20, 0.1) 0%,
+      rgba(11, 13, 20, 0.35) 50%,
+      rgba(11, 13, 20, 0.94) 100%
+    );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.wrapper:hover .fondo,
+.wrapper:focus-visible .fondo {
+  transform: scale(1.09);
+}
+
+.wrapper:hover,
+.wrapper:focus-visible {
+  border-color: color-mix(in srgb, var(--colorText) 24%, transparent);
+}
+
+.wrapper:focus-visible {
+  outline: 2px solid var(--colorPrimario);
+  outline-offset: 2px;
+}
+
+.activa {
+  border-color: var(--colorPrimario);
+  box-shadow:
+    0 0 0 1px var(--colorPrimario),
+    0 10px 24px color-mix(in srgb, var(--colorPrimario) 28%, transparent);
+}
+
+.activa::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--colorPrimario) 8%, transparent) 0%,
+    color-mix(in srgb, var(--colorPrimario) 28%, transparent) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.contenido {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  pointer-events: none;
+  color: var(--colorText, #F8FAFC);
+}
+
+.contenido ion-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  font-size: 0.9rem;
+  color: var(--colorText);
+  background-color: rgba(19, 22, 36, 0.72);
+  border: 1px solid color-mix(in srgb, var(--colorText) 16%, transparent);
+  backdrop-filter: blur(6px);
+  margin-bottom: 6px;
+}
+
+.contenido h3 {
+  display: block;
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--colorText, #F8FAFC);
+}
+
+.contador {
+  font-size: 0.76rem;
+  font-weight: 400;
+  color: var(--colorGray);
+}

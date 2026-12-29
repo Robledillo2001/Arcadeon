@@ -1,7 +1,7 @@
 {
   "categorias": [
     {
-      "nombre": "Accion",
+      "nombre": "Acción",
       "juegos": 612,
       "icono": "contract-outline",
       "imagen": "images/Accion.JPG"
@@ -25,7 +25,7 @@
       "imagen": "images/Aventura.JPG"
     },
     {
-      "nombre": "Simulacion",
+      "nombre": "Simulación",
       "juegos": 298,
       "icono": "fish-outline",
       "imagen": "images/Simulacion.JPG"

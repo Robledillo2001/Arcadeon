@@ -6,8 +6,8 @@ function Footer() {
       <div className={styles.columns}>
         <section className={styles.brandBlock}>
           <div className={styles.brand}>
-            <span className={styles.logo}>🎮</span>
-            <strong>Arcadia</strong>
+            <span className={styles.logo}><i className="fa-solid fa-gamepad"></i></span>
+            <strong>Arcadeon</strong>
           </div>
 
           <p>
@@ -38,7 +38,7 @@ function Footer() {
       </div>
 
       <div className={styles.copyright}>
-        © 2025 Arcadia Games S.L. · Todos los precios incluyen IVA
+        © 2025 Arcadeon Games S.L. · Todos los precios incluyen IVA
       </div>
     </footer>
   );
